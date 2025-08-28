@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ludo Game - Niteesh Kumar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Replace the existing header with this new navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="home-button">
+      <svg class="home-icon" viewBox="0 0 24 24">
+        <path d="M9.005 16.545a2.997 2.997 0 012.997-2.997h0A2.997 2.997 0 0115 16.545V22h7V11.543L12 2 2 11.543V22h7.005z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/>
+      </svg>
+      Home
+    </a>
+    <div class="nav-buttons">
+      <button class="donate-button" onclick="showUPIPopup()">
+        <svg class="donate-icon" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+        </svg>
+        Donate
+      </button>
+    </div>
+  </nav>
+
+  <!-- Add UPI popup elements -->
+  <div class="overlay" id="overlay" onclick="hideUPIPopup()"></div>
+  <div class="upi-popup" id="upiPopup">
+    <button class="close-popup" onclick="hideUPIPopup()">×</button>
+    <h3>Support My Work with UPI</h3>
+    <div class="upi-option" onclick="copyUPI('niteeshkumarbanks-1@okicici')">
+      <div class="upi-details">
+        <img src="images/gpay_icon.png" alt="Google Pay" class="upi-icon">
+        <div>
+          <p>Google Pay</p>
+          <p class="upi-id">niteeshkumarbanks-1@okicici</p>
+        </div>
+      </div>
+      <img src="images/google_pay_qr.jpg" alt="Google Pay QR Code" class="qr-code">
+    </div>
+  </div>
+
+  <div class="copy-notification" id="copyNotification">UPI ID copied to clipboard!</div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="game-container">
+      <div class="board-container">
+        <div class="board">
+          <!-- Red base -->
+          <div class="base red-base">
+            <div class="home-square">
+              <div class="token red-token" data-player="red" data-token="1"></div>
+              <div class="token red-token" data-player="red" data-token="2"></div>
+              <div class="token red-token" data-player="red" data-token="3"></div>
+              <div class="token red-token" data-player="red" data-token="4"></div>
+            </div>
+          </div>
+          
+          <!-- Green base -->
+          <div class="base green-base">
+            <div class="home-square">
+              <div class="token green-token" data-player="green" data-token="1"></div>
+              <div class="token green-token" data-player="green" data-token="2"></div>
+              <div class="token green-token" data-player="green" data-token="3"></div>
+              <div class="token green-token" data-player="green" data-token="4"></div>
+            </div>
+          </div>
+          
+          <!-- Blue base -->
+          <div class="base blue-base">
+            <div class="home-square">
+              <div class="token blue-token" data-player="blue" data-token="1"></div>
+              <div class="token blue-token" data-player="blue" data-token="2"></div>
+              <div class="token blue-token" data-player="blue" data-token="3"></div>
+              <div class="token blue-token" data-player="blue" data-token="4"></div>
+            </div>
+          </div>
+          
+          <!-- Yellow base -->
+          <div class="base yellow-base">
+            <div class="home-square">
+              <div class="token yellow-token" data-player="yellow" data-token="1"></div>
+              <div class="token yellow-token" data-player="yellow" data-token="2"></div>
+              <div class="token yellow-token" data-player="yellow" data-token="3"></div>
+              <div class="token yellow-token" data-player="yellow" data-token="4"></div>
+            </div>
+          </div>
+          
+          <!-- Center image area -->
+          <div class="center-container">
+            <img class="center-image" src="center.png" alt="Ludo Center" />
+          </div>
+          
+          <!-- Red vertical path -->
+          <div class="cell red-path" style="grid-column: 7; grid-row: 1;"><span class="cell-number">11</span></div>
+          <div class="cell red-path" style="grid-column: 7; grid-row: 2;"><span class="cell-number">10</span></div>
+          <div class="cell safe-cell" style="grid-column: 7; grid-row: 3;"><span class="star red-star">★</span><span class="cell-number">9</span></div>
+          <div class="cell red-path" style="grid-column: 7; grid-row: 4;"><span class="cell-number">8</span></div>
+          <div class="cell red-path" style="grid-column: 7; grid-row: 5;"><span class="cell-number">7</span></div>
+          <div class="cell red-path" style="grid-column: 7; grid-row: 6;"><span class="cell-number">6</span></div>
+          
+          <!-- Red horizontal path -->
+          <div class="cell red-path" style="grid-column: 1; grid-row: 7;"><span class="cell-number">52</span></div>
+          <div class="cell safe-cell" style="grid-column: 2; grid-row: 7; background-color: var(--red-color);"><span class="cell-number">1</span></div>
+          <div class="cell red-path" style="grid-column: 3; grid-row: 7;"><span class="cell-number">2</span></div>
+          <div class="cell" style="grid-column: 4; grid-row: 7;"><span class="cell-number">3</span></div>
+          <div class="cell red-path" style="grid-column: 5; grid-row: 7;"><span class="cell-number">4</span></div>
+          <div class="cell red-path" style="grid-column: 6; grid-row: 7;"><span class="cell-number">5</span></div>
+          
+          <!-- Green vertical path -->
+          <div class="cell green-path" style="grid-column: 9; grid-row: 1;"><span class="cell-number">13</span></div>
+          <div class="cell safe-cell" style="grid-column: 9; grid-row: 2; background-color: var(--green-color);"><span class="cell-number">14</span></div>
+          <div class="cell green-path" style="grid-column: 9; grid-row: 3;"><span class="cell-number">15</span></div>
+          <div class="cell green-path" style="grid-column: 9; grid-row: 4;"><span class="cell-number">16</span></div>
+          <div class="cell green-path" style="grid-column: 9; grid-row: 5;"><span class="cell-number">17</span></div>
+          <div class="cell" style="grid-column: 9; grid-row: 6;"><span class="cell-number">18</span></div>
+          
+          <!-- Green horizontal path -->
+          <div class="cell green-path" style="grid-column: 10; grid-row: 7;"><span class="cell-number">19</span></div>
+          <div class="cell green-path" style="grid-column: 11; grid-row: 7;"><span class="cell-number">20</span></div>
+          <div class="cell green-path" style="grid-column: 12; grid-row: 7;"><span class="cell-number">21</span></div>
+          <div class="cell safe-cell" style="grid-column: 13; grid-row: 7;"><span class="star green-star">★</span><span class="cell-number">22</span></div>
+          <div class="cell" style="grid-column: 14; grid-row: 7;"><span class="cell-number">23</span></div>
+          <div class="cell green-path" style="grid-column: 15; grid-row: 7;"><span class="cell-number">24</span></div>
+          
+          <!-- Blue vertical path -->
+          <div class="cell blue-path" style="grid-column: 7; grid-row: 10;"><span class="cell-number">44</span></div>
+          <div class="cell blue-path" style="grid-column: 7; grid-row: 11;"><span class="cell-number">43</span></div>
+          <div class="cell" style="grid-column: 7; grid-row: 12;"><span class="cell-number">42</span></div>
+          <div class="cell blue-path" style="grid-column: 7; grid-row: 13;"><span class="cell-number">41</span></div>
+          <div class="cell safe-cell" style="grid-column: 7; grid-row: 14; background-color: var(--blue-color);"><span class="cell-number">40</span></div>
+          <div class="cell blue-path" style="grid-column: 7; grid-row: 15;"><span class="cell-number">39</span></div>
+          
+          <!-- Blue horizontal path -->
+          <div class="cell blue-path" style="grid-column: 1; grid-row: 9;"><span class="cell-number">50</span></div>
+          <div class="cell blue-path" style="grid-column: 2; grid-row: 9;"><span class="cell-number">49</span></div>
+          <div class="cell safe-cell" style="grid-column: 3; grid-row: 9;"><span class="star yellow-star">★</span><span class="cell-number">48</span></div>
+          <div class="cell blue-path" style="grid-column: 4; grid-row: 9;"><span class="cell-number">47</span></div>
+          <div class="cell blue-path" style="grid-column: 5; grid-row: 9;"><span class="cell-number">46</span></div>
+          <div class="cell blue-path" style="grid-column: 6; grid-row: 9;"><span class="cell-number">45</span></div>
+          
+          <!-- Yellow vertical path -->
+          <div class="cell yellow-path" style="grid-column: 9; grid-row: 10;"><span class="cell-number">32</span></div>
+          <div class="cell yellow-path" style="grid-column: 9; grid-row: 11;"><span class="cell-number">33</span></div>
+          <div class="cell yellow-path" style="grid-column: 9; grid-row: 12;"><span class="cell-number">34</span></div>
+          <div class="cell safe-cell" style="grid-column: 9; grid-row: 13;"><span class="star blue-star">★</span><span class="cell-number">35</span></div>
+          <div class="cell yellow-path" style="grid-column: 9; grid-row: 14;"><span class="cell-number">36</span></div>
+          <div class="cell yellow-path" style="grid-column: 9; grid-row: 15;"><span class="cell-number">37</span></div>
+          
+          <!-- Yellow horizontal path -->
+          <div class="cell yellow-path" style="grid-column: 10; grid-row: 9;"><span class="cell-number">31</span></div>
+          <div class="cell yellow-path" style="grid-column: 11; grid-row: 9;"><span class="cell-number">30</span></div>
+          <div class="cell" style="grid-column: 12; grid-row: 9;"><span class="cell-number">29</span></div>
+          <div class="cell yellow-path" style="grid-column: 13; grid-row: 9;"><span class="cell-number">28</span></div>
+          <div class="cell safe-cell" style="grid-column: 14; grid-row: 9; background-color: var(--yellow-color);"><span class="cell-number">27</span></div>
+          <div class="cell yellow-path" style="grid-column: 15; grid-row: 9;"><span class="cell-number">26</span></div>
+          
+          <!-- White middle column (top) -->
+          <div class="cell" style="grid-column: 8; grid-row: 1;"><span class="cell-number">12</span></div>
+          <div class="cell" style="grid-column: 8; grid-row: 2;">
+            <span class="arrow" style="font-size: 24px; color: #000; z-index: 1000;">↓</span>
+            <span class="cell-number">G1</span>
+          </div>
+          <div class="cell" style="grid-column: 8; grid-row: 3;"><span class="cell-number">G2</span></div>
+          <div class="cell" style="grid-column: 8; grid-row: 4;"><span class="cell-number">G3</span></div>
+          <div class="cell" style="grid-column: 8; grid-row: 5;"><span class="cell-number">G4</span></div>
+          <div class="cell" style="grid-column: 8; grid-row: 6;"><span class="cell-number">G5</span></div>
+          
+          <!-- White middle column (bottom) -->
+          <div class="cell" style="grid-column: 8; grid-row: 10;"><span class="cell-number">B5</span></div>
+          <div class="cell" style="grid-column: 8; grid-row: 11;"><span class="cell-number">B4</span></div>
+          <div class="cell" style="grid-column: 8; grid-row: 12;"><span class="cell-number">B3</span></div>
+          <div class="cell" style="grid-column: 8; grid-row: 13;"><span class="cell-number">B2</span></div>
+          <div class="cell" style="grid-column: 8; grid-row: 14;">
+            <span class="arrow" style="font-size: 24px; color: #000; z-index: 1000;">↑</span>
+            <span class="cell-number">B1</span>
+          </div>
+          <div class="cell" style="grid-column: 8; grid-row: 15;"><span class="cell-number">38</span></div>
+          
+          <!-- Red Home Path (horizontal) -->
+          <div class="cell red-home-path home-path" style="grid-column: 2; grid-row: 8;">
+            <span class="cell-number">R1</span>
+            <span class="arrow">→</span>
+          </div>
+          <div class="cell red-home-path home-path" style="grid-column: 3; grid-row: 8;"><span class="cell-number">R2</div>
+          <div class="cell red-home-path home-path" style="grid-column: 4; grid-row: 8;"><span class="cell-number">R3</div>
+          <div class="cell red-home-path home-path" style="grid-column: 5; grid-row: 8;"><span class="cell-number">R4</div>
+          <div class="cell red-home-path home-path" style="grid-column: 6; grid-row: 8;"><span class="cell-number">R5</div>
+          
+          <!-- Green Home Path (horizontal) -->
+          <div class="cell green-home-path home-path" style="grid-column: 10; grid-row: 8;"><span class="cell-number">Y5</span></div>
+          <div class="cell green-home-path home-path" style="grid-column: 11; grid-row: 8;"><span class="cell-number">Y4</span></div>
+          <div class="cell green-home-path home-path" style="grid-column: 12; grid-row: 8;"><span class="cell-number">Y3</span></div>
+          <div class="cell green-home-path home-path" style="grid-column: 13; grid-row: 8;"><span class="cell-number">Y2</span></div>
+          <div class="cell green-home-path home-path" style="grid-column: 14; grid-row: 8;">
+            <span class="cell-number">Y1</span>
+            <span class="arrow">←</span>
+          </div>
+          
+          <!-- Blue Home Path (vertical) -->
+          <div class="cell blue-home-path home-path" style="grid-column: 8; grid-row: 10;"></div>
+          <div class="cell blue-home-path home-path" style="grid-column: 8; grid-row: 11;"></div>
+          <div class="cell blue-home-path home-path" style="grid-column: 8; grid-row: 12;"></div>
+          <div class="cell blue-home-path home-path" style="grid-column: 8; grid-row: 13;"></div>
+          <div class="cell blue-home-path home-path" style="grid-column: 8; grid-row: 14;"></div>
+          
+          <!-- Yellow Home Path (vertical) -->
+          <div class="cell yellow-home-path home-path" style="grid-column: 8; grid-row: 2;"></div>
+          <div class="cell yellow-home-path home-path" style="grid-column: 8; grid-row: 3;"></div>
+          <div class="cell yellow-home-path home-path" style="grid-column: 8; grid-row: 4;"></div>
+          <div class="cell yellow-home-path home-path" style="grid-column: 8; grid-row: 5;"></div>
+          <div class="cell yellow-home-path home-path" style="grid-column: 8; grid-row: 6;"></div>
+
+          <!-- Additional squares in column 1 -->
+          <!-- Square between 50 and 52 -->
+          <div class="cell" style="grid-column: 1; grid-row: 8;"><span class="cell-number">51</span></div>
+
+          <!-- Additional squares in column 15 -->
+          <!-- Square between 24 and 26 -->
+          <div class="cell" style="grid-column: 15; grid-row: 8;"><span class="cell-number">25</span></div>
+        </div>
+      </div>
+      
+      <!-- Game Controls -->
+      <div class="game-controls">
+        <div class="controls-header">
+          <h2>Game Controls</h2>
+        </div>
+        
+        <!-- Player info boxes (hidden on mobile) -->
+        <div class="player-info player-turn">
+          <div style="display: flex; align-items: center;">
+            <div class="player-color" style="background-color: var(--red-color);"></div>
+            <span class="player-name">Player 1 (Red)</span>
+          </div>
+          <span>Turn</span>
+        </div>
+        
+        <div class="player-info">
+          <div style="display: flex; align-items: center;">
+            <div class="player-color" style="background-color: var(--green-color);"></div>
+            <span class="player-name">Player 2 (Green)</span>
+          </div>
+          <span>Waiting</span>
+        </div>
+        
+        <div class="player-info">
+          <div style="display: flex; align-items: center;">
+            <div class="player-color" style="background-color: var(--yellow-color);"></div>
+            <span class="player-name">Player 3 (Yellow)</span>
+          </div>
+          <span>Waiting</span>
+        </div>
+        
+        <div class="player-info">
+          <div style="display: flex; align-items: center;">
+            <div class="player-color" style="background-color: var(--blue-color);"></div>
+            <span class="player-name">Player 4 (Blue)</span>
+          </div>
+          <span>Waiting</span>
+        </div>
+        
+        <div class="dice-container">
+          <div class="dice-indicator-wrapper">
+            <div class="current-player-indicator"></div>
+            <div class="controls-right">
+              <div class="dice" id="dice">?</div>
+              <select class="player-count-select" id="playerCount">
+                <option value="2">2 Players</option>
+                <option value="3">3 Players</option>
+                <option value="4" selected>4 Players</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="roll-dice">
+            <span class="btn-icon">🎲</span> Roll Dice
+          </button>
+          <button class="btn btn-secondary" id="start-game">
+            <span class="btn-icon">🔄</span> Start New Game
+          </button>
+        </div>
+        
+        <div class="game-message" id="game-message">
+          Click "Roll Dice" to start playing!
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <p>© 2025 Ludo Game by Niteesh Kumar</p>
+    <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact</a></p>
+  </div>
+<script src="response.js"></script>
+</body>
+</html>
+   

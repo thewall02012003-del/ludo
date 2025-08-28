@@ -1,0 +1,1222 @@
+ /* Base Styles */
+    :root {
+      --red-color: #E74C3C;
+      --green-color: #2ECC71;
+      --blue-color: #3498DB;
+      --yellow-color: #F1C40F;
+      --dark-red: #C0392B;
+      --dark-green: #27AE60;
+      --dark-blue: #2980B9;
+      --dark-yellow: #F39C12;
+      --shadow: 0 4px 8px rgba(0,0,0,0.1);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #f5f7fa;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: #333;
+      padding-top: 35px;
+    }
+
+    /* Header Styles */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 30px;
+      border-bottom: 1px solid #e6e6e6;
+      background-color: #ffffff;
+      flex-wrap: wrap;
+      z-index: 10;
+      box-shadow: var(--shadow);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      margin-right: 25px;
+      text-decoration: none;
+      color: #333;
+      transition: var(--transition);
+    }
+
+    .logo:hover {
+      opacity: 0.8;
+      transform: translateY(-2px);
+    }
+
+    .custom-logo {
+      width: 36px;
+      height: 36px;
+      margin-right: 12px;
+      border-radius: 50%;
+    }
+
+    .logo-text {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .nav-links a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #4f4f4f;
+      font-weight: 500;
+      transition: var(--transition);
+      padding: 5px 0;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-color);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--blue-color);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-search {
+      position: relative;
+    }
+
+    .header-search input {
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 25px;
+      width: 220px;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      background-color: #f5f5f5;
+    }
+
+    .header-search input:focus {
+      outline: none;
+      border-color: var(--blue-color);
+      box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+      background-color: white;
+    }
+
+    /* Banner Styles */
+    .banner {
+      background: linear-gradient(135deg, #b8e1fc 0%, #a8c8ff 100%);
+      padding: 25px 30px;
+      box-shadow: inset 0 -5px 5px -5px rgba(0,0,0,0.1);
+      text-align: left;
+      z-index: 5;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+    }
+
+    .banner h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      color: #2c3e50;
+      font-weight: 600;
+      position: relative;
+      text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+    }
+
+    /* Game Container */
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .game-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin-top: 20px;
+      gap: 30px;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 1200px;
+    }
+    
+    .board-container {
+      width: 600px;
+      height: 600px;
+      position: relative;
+      border: 4px solid #2c3e50;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      background-color: white;
+      overflow: hidden;
+    }
+    
+    .board {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      grid-template-rows: repeat(15, 1fr);
+    }
+    
+    .cell {
+      border: 1px solid rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    
+    /* Home bases */
+    .base {
+      position: relative;
+      border: 3px solid #2c3e50;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .red-base {
+      background-color: var(--red-color);
+      grid-column: 1 / span 6;
+      grid-row: 1 / span 6;
+    }
+    
+    .green-base {
+      background-color: var(--green-color);
+      grid-column: 10 / span 6;
+      grid-row: 1 / span 6;
+    }
+    
+    .blue-base {
+      background-color: var(--blue-color);
+      grid-column: 1 / span 6;
+      grid-row: 10 / span 6;
+    }
+    
+    .yellow-base {
+      background-color: var(--yellow-color);
+      grid-column: 10 / span 6;
+      grid-row: 10 / span 6;
+    }
+    
+    /* Home squares */
+    .home-square {
+      position: absolute;
+      width: 70%;
+      height: 70%;
+      background-color: rgba(255,255,255,0.9);
+      border: 3px solid #2c3e50;
+      border-radius: 10px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      padding: 8px;
+      gap: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .home-square .token {
+      width: 80%;
+      height: 80%;
+      position: relative;
+      transform: none;
+    }
+    
+    /* Tokens */
+    .token {
+      border-radius: 50%;
+      width: 80%;  
+      height: 80%; 
+      margin: auto;
+      border: 2px solid rgba(0,0,0,0.3);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      z-index: 100;
+    }
+    
+    .token:hover {
+      transform: scale(1.1);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    }
+
+    .token.active {
+      animation: pulse 1.5s infinite;
+    }
+
+    .token.winner {
+      animation: celebrate 2s infinite;
+    }
+    
+    .red-token {
+      background-color: var(--red-color);
+      border-color: var(--dark-red);
+    }
+    
+    .green-token {
+      background-color: var(--green-color);
+      border-color: var(--dark-green);
+    }
+    
+    .blue-token {
+      background-color: var(--blue-color);
+      border-color: var(--dark-blue);
+    }
+    
+    .yellow-token {
+      background-color: var(--yellow-color);
+      border-color: var(--dark-yellow);
+    }
+    
+    /* Paths */
+    .path {
+      background-color: #f8f9fa;
+    }
+
+    .red-path {
+      background-color: #f8f9fa;
+      border-color: rgba(231, 76, 60, 0.3);
+    }
+    
+    .green-path {
+      background-color: #f8f9fa;
+      border-color: rgba(46, 204, 113, 0.3);
+    }
+    
+    .blue-path {
+      background-color: #f8f9fa;
+      border-color: rgba(52, 152, 219, 0.3);
+    }
+    
+    .yellow-path {
+      background-color: #f8f9fa;
+      border-color: rgba(241, 196, 15, 0.3);
+    }
+
+    /* Home paths (grid) */
+    .home-path {
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+    
+    .red-home-path {
+      background-color: var(--red-color);
+    }
+    
+    .green-home-path {
+      background-color: var(--yellow-color);
+    }
+    
+    .blue-home-path {
+      background-color: var(--blue-color);
+    }
+    
+    .yellow-home-path {
+      background-color: var(--green-color);
+    }
+    
+    /* Center area with image */
+    .center-container {
+      grid-column: 7 / span 3;
+      grid-row: 7 / span 3;
+      position: relative;
+      border: 3px solid #2c3e50;
+      border-radius: 5px;
+      overflow: hidden;
+      background-color: #ecf0f1;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .center-image {
+      width: 90%;
+      height: 90%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 5px rgba(0,0,0,0.3));
+    }
+    
+    /* Arrows */
+    .arrow {
+      font-size: 24px;
+      font-weight: bold;
+      color: #000;
+      text-shadow: 0 0 3px rgba(255,255,255,0.8);
+      z-index: 1000;
+      position: relative;
+      visibility: visible !important;
+    }
+    
+    /* Stars */
+    .star {
+      font-size: 24px;
+      font-weight: bold;
+      text-shadow: 0 0 3px rgba(0,0,0,0.2);
+    }
+    
+    .red-star {
+      color: var(--dark-red);
+    }
+    
+    .green-star {
+      color: var(--dark-green);
+    }
+    
+    .blue-star {
+      color: var(--dark-yellow);
+    }
+    
+    .yellow-star {
+      color: var(--dark-blue);
+    }
+
+    /* Safe cells */
+    .safe-cell {
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 2px dashed rgba(0,0,0,0.3);
+    }
+
+    /* Game Controls */
+    .game-controls {
+      width: 280px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+      margin-top: 20px;
+    }
+
+    .controls-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .controls-header h2 {
+      margin: 0;
+      color: #2c3e50;
+      font-size: 1.4rem;
+    }
+
+    .player-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      background-color: #f8f9fa;
+    }
+
+    .player-turn {
+      background-color: #e3f2fd;
+      border-left: 4px solid var(--blue-color);
+    }
+
+    .player-color {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin-right: 10px;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+
+    .player-name {
+      font-weight: 500;
+    }
+
+    .dice-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .dice {
+      width: 80px;
+      height: 80px;
+      background-color: white;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #2c3e50;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+      border: 2px solid #eee;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background-color: var(--blue-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--dark-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: #f8f9fa;
+      color: #2c3e50;
+      border: 1px solid #ddd;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e9ecef;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .btn-icon {
+      margin-right: 8px;
+    }
+
+    .game-message {
+      text-align: center;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .winner-message {
+      background-color: rgba(46, 204, 113, 0.2);
+      color: var(--dark-green);
+      animation: pulse 2s infinite;
+    }
+
+    /* Animations */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes celebrate {
+      0% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 rgba(255,215,0,0.5); }
+      25% { transform: scale(1.2) rotate(10deg); box-shadow: 0 0 20px rgba(255,215,0,0.8); }
+      50% { transform: scale(1.1) rotate(-10deg); }
+      75% { transform: scale(1.2) rotate(10deg); box-shadow: 0 0 20px rgba(255,215,0,0.8); }
+      100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 rgba(255,215,0,0.5); }
+    }
+
+    @keyframes diceRoll {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(90deg); }
+      50% { transform: rotate(180deg); }
+      75% { transform: rotate(270deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .rolling {
+      animation: diceRoll 0.5s linear;
+    }
+
+    /* Responsive styles */
+    @media (max-width: 1024px) {
+      .game-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .board-container {
+        width: 500px;
+        height: 500px;
+      }
+      
+      .game-controls {
+        width: 500px;
+        margin-top: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+      }
+
+      .header-left, .header-right {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      .header-search input {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .nav-links {
+        margin-top: 10px;
+      }
+
+      .banner h1 {
+        font-size: 1.8rem;
+      }
+      
+      .board-container {
+        width: 410px;  /* Increased from 400px */
+        height: 410px; /* Increased from 400px */
+      }
+      
+      .game-controls {
+        width: 410px;  /* Match the board width */
+      }
+      
+      .controls-header {
+        display: none;  /* Hide the controls header completely */
+      }
+      
+      .player-info {
+        display: none;  /* Hide the original player info boxes */
+      }
+      
+      .dice-container {
+        position: relative;
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+      
+      .dice-indicator-wrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        width: 100%;
+      }
+      
+      .cell {
+        width: 27.33px;  /* 410px (board width) / 15 columns */
+        height: 27.33px; /* 410px (board height) / 15 rows */
+        min-width: 27.33px;  /* Ensure minimum width */
+        min-height: 27.33px; /* Ensure minimum height */
+        box-sizing: border-box;
+      }
+
+      /* Fix for specific cells that were having size issues */
+      .cell[style*="grid-column: 15"] {
+        width: 27.33px !important;
+        min-width: 27.33px !important;
+      }
+
+      .cell[style*="grid-row: 15"] {
+        height: 27.33px !important;
+        min-height: 27.33px !important;
+      }
+      
+      #start-game {
+        display: none;  /* Hide the Start New Game button */
+      }
+      
+      span.cell-number {
+        display: none !important;  /* Force hide cell numbers */
+      }
+      
+      .star {
+        font-size: 20px;  /* Adjust star size for mobile */
+      }
+      
+      .arrow {
+        font-size: 20px;  /* Adjust arrow size for mobile */
+      }
+      
+      .token.in-play {
+        width: 20px;  /* Reduced from 25px */
+        height: 20px; /* Reduced from 25px */
+      }
+      
+      /* Also adjust the home base tokens */
+      .home-square .token {
+        width: 70%;  /* Slightly smaller than desktop */
+        height: 70%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links a {
+        margin: 0 10px 0 0;
+        font-size: 0.9rem;
+      }
+
+      .banner {
+        padding: 15px;
+      }
+
+      .banner h1 {
+        font-size: 1.5rem;
+      }
+      
+      .board-container {
+        width: 330px;  /* Increased from 320px */
+        height: 330px; /* Increased from 320px */
+      }
+      
+      .game-controls {
+        width: 330px;  /* Match the board width */
+      }
+      
+      .dice {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+      }
+      
+      .btn {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+      }
+      
+      .cell {
+        width: 22px;  /* 330px (board width) / 15 columns */
+        height: 22px; /* 330px (board height) / 15 rows */
+        min-width: 22px;  /* Ensure minimum width */
+        min-height: 22px; /* Ensure minimum height */
+        box-sizing: border-box;
+      }
+
+      /* Fix for specific cells that were having size issues */
+      .cell[style*="grid-column: 15"] {
+        width: 22px !important;
+        min-width: 22px !important;
+      }
+
+      .cell[style*="grid-row: 15"] {
+        height: 22px !important;
+        min-height: 22px !important;
+      }
+      
+      span.cell-number {
+        display: none !important;  /* Ensure numbers stay hidden on smaller screens */
+      }
+      
+      .star {
+        font-size: 16px;  /* Further adjust star size for smaller screens */
+      }
+      
+      .arrow {
+        font-size: 16px;  /* Further adjust arrow size for smaller screens */
+      }
+      
+      .token.in-play {
+        width: 18px;  /* Even smaller for very small screens */
+        height: 18px;
+      }
+      
+      /* Adjust home base tokens for smaller screens */
+      .home-square .token {
+        width: 65%;
+        height: 65%;
+      }
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #2c3e50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .footer p {
+      margin: 5px 0;
+    }
+
+    .footer a {
+      color: #ecf0f1;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer a:hover {
+      color: var(--blue-color);
+      text-decoration: underline;
+    }
+
+    /* Add this new style for tokens that are in play */
+    .token.in-play {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      transform: translate(-50%, -50%);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Token movement animations */
+    .token.moving {
+      animation: moveScale 0.3s ease-in-out;
+    }
+
+    .token.captured {
+      animation: captureEffect 0.5s ease-out;
+    }
+
+    .token.valid-move {
+      box-shadow: 0 0 15px rgba(46, 204, 113, 0.6);
+      animation: validMove 1.5s infinite;
+    }
+
+    .token.invalid-move {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    @keyframes moveScale {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes captureEffect {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.3) rotate(180deg); opacity: 0.5; }
+      100% { transform: scale(0) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes validMove {
+      0% { box-shadow: 0 0 15px rgba(46, 204, 113, 0.6); }
+      50% { box-shadow: 0 0 25px rgba(46, 204, 113, 0.8); }
+      100% { box-shadow: 0 0 15px rgba(46, 204, 113, 0.6); }
+    }
+
+    /* Add this to your CSS styles section */
+    .cell-number {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      font-size: 10px;
+      color: #666;
+      z-index: 1;
+    }
+
+    /* Navbar and Related Styles */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #0095f6;  /* Changed from #000 to #0095f6 */
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);  /* Updated for better contrast */
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      z-index: 1000;
+      height: 60px;
+      box-sizing: border-box;
+      justify-content: space-between;
+    }
+
+    .home-button {
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .home-icon {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .donate-button {
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      background: transparent;  /* Changed from #0095f6 to transparent */
+      padding: 8px 16px;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.8);  /* Added white border */
+      cursor: pointer;
+    }
+
+    .donate-button:hover {
+      background: rgba(255, 255, 255, 0.1);  /* Changed hover effect */
+    }
+
+    .donate-icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* UPI Popup Styles */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    .upi-popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #262626;
+      padding: 25px;
+      border-radius: 12px;
+      z-index: 1001;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -45%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    .upi-popup.show {
+      display: block;
+    }
+
+    .upi-popup h3 {
+      color: #fff;
+      margin-bottom: 20px;
+      font-size: 18px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .upi-option {
+      background: #333;
+      padding: 15px;
+      margin: 12px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid transparent;
+    }
+
+    .upi-option:hover {
+      background: #3a3a3a;
+      border-color: #0095f6;
+      transform: translateY(-2px);
+    }
+
+    .upi-details {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .upi-option p {
+      margin: 0;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .upi-option .upi-id {
+      color: #0095f6;
+      font-weight: 500;
+      font-size: 13px;
+      margin-top: 3px;
+      word-break: break-all;
+    }
+
+    .close-popup {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #8e8e8e;
+      cursor: pointer;
+      font-size: 22px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background-color 0.2s;
+    }
+
+    .close-popup:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .upi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: #fff;
+      padding: 4px;
+    }
+
+    .qr-code {
+      width: 90px;
+      height: 90px;
+      border-radius: 4px;
+      border: 1px solid #4a4a4a;
+    }
+
+    .copy-notification {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 4px;
+      z-index: 1002;
+      display: none;
+      font-size: 14px;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; bottom: 0; }
+      to { opacity: 1; bottom: 20px; }
+    }
+
+    /* Responsive styles */
+    @media screen and (max-width: 768px) {
+      body {
+        padding-top: 50px;
+      }
+      
+      .navbar {
+        height: 50px;
+      }
+
+      .nav-buttons {
+        gap: 10px;
+      }
+      
+      .donate-button {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .upi-popup {
+        width: 95% !important;
+        padding: 15px !important;
+        max-width: none !important;
+      }
+
+      .main-content {
+        margin-top: 10px;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .navbar {
+        padding: 10px !important;
+      }
+      
+      .donate-button {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+      }
+      
+      .home-button span {
+        display: none;
+      }
+      
+      .home-icon {
+        margin-right: 0;
+      }
+    }
+
+    /* Add these new styles for eligible tokens */
+    .token.eligible {
+      animation: blink 1s linear infinite;
+      z-index: 2000 !important;
+    }
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    /* Add these new styles for mobile player indicator */
+    @media (max-width: 768px) {
+      .player-info {
+        display: none;  /* Hide the original player info boxes */
+      }
+      
+      .dice-container {
+        position: relative;
+        margin-top: 10px;
+        display: flex;
+        flex-direction: row;  /* Change to row to align items horizontally */
+        align-items: center;
+        gap: 15px;  /* Add space between indicator and dice */
+      }
+      
+      .current-player-indicator {
+        width: 80px;  /* Make it wider */
+        height: 40px;  /* Make it shorter */
+        border-radius: 4px;  /* Smaller border radius for more rectangular look */
+        border: 2px solid rgba(0,0,0,0.2);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        position: relative;
+      }
+      
+      .current-player-indicator::after {
+        content: 'Turn';
+        display: block;
+        margin-top: 10px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #333;
+        text-align: center;
+      }
+      
+      /* Adjust the dice container to accommodate the new layout */
+      .dice-container > div:not(.current-player-indicator) {
+        margin: 0;  /* Remove default margins */
+      }
+      
+      /* Make buttons take full width */
+      .dice-container button {
+        width: 100%;
+      }
+      
+      /* Stack buttons vertically */
+      .dice-container {
+        flex-wrap: wrap;
+      }
+      
+      .controls-header {
+        margin-bottom: 10px;
+      }
+      
+      .game-controls {
+        padding: 15px;
+      }
+    }
+
+    /* Add these styles */
+    .player-count-select {
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      background-color: white;
+      font-size: 14px;
+      cursor: pointer;
+      outline: none;
+      margin-left: 10px;
+    }
+
+    .player-count-select:hover {
+      border-color: var(--blue-color);
+    }
+
+    @media (max-width: 768px) {
+      .dice-indicator-wrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        width: 100%;
+      }
+
+      .controls-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+    }
